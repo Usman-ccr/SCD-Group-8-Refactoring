@@ -66,6 +66,9 @@ class Game:
     def _current_category(self):
         return self.board.category_at(self.current_player.place)
 
+    def _end_turn(self):
+        self._current_index = (self._current_index + 1) % len(self.players)
+
     def was_correctly_answered(self):
         player = self.current_player
         if player.in_penalty_box:
@@ -78,13 +81,11 @@ class Game:
                           ' Gold Coins.')
 
                 winner = self._did_player_win()
-                self._current_index += 1
-                if self._current_index == len(self.players): self._current_index = 0
+                self._end_turn()
 
                 return winner
             else:
-                self._current_index += 1
-                if self._current_index == len(self.players): self._current_index = 0
+                self._end_turn()
                 return True
         else:
             self._say("Answer was corrent!!!!")
@@ -95,8 +96,7 @@ class Game:
                       ' Gold Coins.')
 
             winner = self._did_player_win()
-            self._current_index += 1
-            if self._current_index == len(self.players): self._current_index = 0
+            self._end_turn()
 
             return winner
 
@@ -106,8 +106,7 @@ class Game:
         self._say(player.name + " was sent to the penalty box")
         player.in_penalty_box = True
 
-        self._current_index += 1
-        if self._current_index == len(self.players): self._current_index = 0
+        self._end_turn()
         return True
 
     def _did_player_win(self):
