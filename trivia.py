@@ -8,8 +8,6 @@ from question_deck import QuestionDeck
 
 
 class Game:
-    COINS_TO_WIN = 6
-
     def __init__(self, output=print):
         self._output = output
         self.players = []
@@ -71,46 +69,28 @@ class Game:
 
     def was_correctly_answered(self):
         player = self.current_player
-        if player.in_penalty_box:
-            if self.is_getting_out_of_penalty_box:
-                self._say('Answer was correct!!!!')
-                player.purse += 1
-                self._say(player.name +
-                          ' now has ' +
-                          str(player.purse) +
-                          ' Gold Coins.')
-
-                winner = self._did_player_win()
-                self._end_turn()
-
-                return winner
-            else:
-                self._end_turn()
-                return True
-        else:
-            self._say("Answer was corrent!!!!")
-            player.purse += 1
-            self._say(player.name +
-                      ' now has ' +
-                      str(player.purse) +
-                      ' Gold Coins.')
-
-            winner = self._did_player_win()
+        if player.in_penalty_box and not self.is_getting_out_of_penalty_box:
             self._end_turn()
+            return True
 
-            return winner
+        # The misspelling "corrent" is observable legacy output and is kept on purpose.
+        self._say('Answer was correct!!!!' if player.in_penalty_box else "Answer was corrent!!!!")
+        game_continues = self._award_coin(player)
+        self._end_turn()
+        return game_continues
+
+    def _award_coin(self, player):
+        player.add_coin()
+        self._say(player.name + ' now has ' + str(player.purse) + ' Gold Coins.')
+        return not player.has_won()
 
     def wrong_answer(self):
         player = self.current_player
         self._say('Question was incorrectly answered')
         self._say(player.name + " was sent to the penalty box")
-        player.in_penalty_box = True
-
+        player.go_to_penalty_box()
         self._end_turn()
         return True
-
-    def _did_player_win(self):
-        return not (self.current_player.purse == self.COINS_TO_WIN)
 
 
 if __name__ == '__main__':
