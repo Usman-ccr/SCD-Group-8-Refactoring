@@ -8,6 +8,8 @@ from question_deck import QuestionDeck
 
 
 class Game:
+    COINS_TO_WIN = 6
+
     def __init__(self, output=print):
         self._output = output
         self.players = []
@@ -118,7 +120,7 @@ class Game:
         return True
 
     def _did_player_win(self):
-        return not (self.current_player.purse == 6)
+        return not (self.current_player.purse == self.COINS_TO_WIN)
 
 
 if __name__ == '__main__':
