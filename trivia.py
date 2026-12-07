@@ -4,7 +4,8 @@ from random import randrange
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, output=print):
+        self._output = output
         self.players = []
         self.places = [0] * 6
         self.purses = [0] * 6
@@ -23,6 +24,9 @@ class Game:
             self.science_questions.append(("Science Question %s" % i))
             self.sports_questions.append(("Sports Question %s" % i))
             self.rock_questions.append(self.create_rock_question(i))
+
+    def _say(self, message):
+        self._output(message)
 
     def create_rock_question(self, index):
         return "Rock Question %s" % index
