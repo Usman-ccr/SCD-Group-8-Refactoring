@@ -2,6 +2,8 @@
 
 from random import randrange
 
+from question_deck import QuestionDeck
+
 
 class Game:
     def __init__(self, output=print):
@@ -11,25 +13,12 @@ class Game:
         self.purses = [0] * 6
         self.in_penalty_box = [0] * 6
 
-        self.pop_questions = []
-        self.science_questions = []
-        self.sports_questions = []
-        self.rock_questions = []
-
         self.current_player = 0
         self.is_getting_out_of_penalty_box = False
-
-        for i in range(50):
-            self.pop_questions.append("Pop Question %s" % i)
-            self.science_questions.append(("Science Question %s" % i))
-            self.sports_questions.append(("Sports Question %s" % i))
-            self.rock_questions.append(self.create_rock_question(i))
+        self.deck = QuestionDeck()
 
     def _say(self, message):
         self._output(message)
-
-    def create_rock_question(self, index):
-        return "Rock Question %s" % index
 
     def is_playable(self):
         return self.how_many_players >= 2
@@ -81,10 +70,7 @@ class Game:
             self._ask_question()
 
     def _ask_question(self):
-        if self._current_category == 'Pop': self._say(self.pop_questions.pop(0))
-        if self._current_category == 'Science': self._say(self.science_questions.pop(0))
-        if self._current_category == 'Sports': self._say(self.sports_questions.pop(0))
-        if self._current_category == 'Rock': self._say(self.rock_questions.pop(0))
+        self._say(self.deck.next_question(self._current_category))
 
     @property
     def _current_category(self):
