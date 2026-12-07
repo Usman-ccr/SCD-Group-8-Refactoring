@@ -15,7 +15,7 @@ class Game:
         self.players = []
         self._current_index = 0
         self.is_getting_out_of_penalty_box = False
-        self.deck = QuestionDeck()
+        self.deck = QuestionDeck(Board.CATEGORIES)
         self.board = Board()
 
     def _say(self, message):
