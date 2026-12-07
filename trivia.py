@@ -45,28 +45,19 @@ class Game:
         self._say("They have rolled a %s" % roll)
 
         if player.in_penalty_box:
-            if roll % 2 != 0:
-                self.is_getting_out_of_penalty_box = True
-
-                self._say("%s is getting out of the penalty box" % player.name)
-                player.place = self.board.advance(player.place, roll)
-
-                self._say(player.name +
-                          '\'s new location is ' +
-                          str(player.place))
-                self._say("The category is %s" % self._current_category)
-                self._ask_question()
-            else:
+            self.is_getting_out_of_penalty_box = roll % 2 != 0
+            if not self.is_getting_out_of_penalty_box:
                 self._say("%s is not getting out of the penalty box" % player.name)
-                self.is_getting_out_of_penalty_box = False
-        else:
-            player.place = self.board.advance(player.place, roll)
+                return
+            self._say("%s is getting out of the penalty box" % player.name)
 
-            self._say(player.name +
-                      '\'s new location is ' +
-                      str(player.place))
-            self._say("The category is %s" % self._current_category)
-            self._ask_question()
+        self._move_and_ask_question(player, roll)
+
+    def _move_and_ask_question(self, player, roll):
+        player.place = self.board.advance(player.place, roll)
+        self._say(player.name + "'s new location is " + str(player.place))
+        self._say("The category is %s" % self._current_category)
+        self._ask_question()
 
     def _ask_question(self):
         self._say(self.deck.next_question(self._current_category))
