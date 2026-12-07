@@ -2,17 +2,21 @@
 
 from random import randrange
 
+from board import Board
 from player import Player
 from question_deck import QuestionDeck
 
 
 class Game:
+    COINS_TO_WIN = 6
+
     def __init__(self, output=print):
         self._output = output
         self.players = []
         self._current_index = 0
         self.is_getting_out_of_penalty_box = False
-        self.deck = QuestionDeck()
+        self.deck = QuestionDeck(Board.CATEGORIES)
+        self.board = Board()
 
     def _say(self, message):
         self._output(message)
@@ -45,9 +49,7 @@ class Game:
                 self.is_getting_out_of_penalty_box = True
 
                 self._say("%s is getting out of the penalty box" % player.name)
-                player.place = player.place + roll
-                if player.place > 11:
-                    player.place = player.place - 12
+                player.place = self.board.advance(player.place, roll)
 
                 self._say(player.name +
                           '\'s new location is ' +
@@ -58,9 +60,7 @@ class Game:
                 self._say("%s is not getting out of the penalty box" % player.name)
                 self.is_getting_out_of_penalty_box = False
         else:
-            player.place = player.place + roll
-            if player.place > 11:
-                player.place = player.place - 12
+            player.place = self.board.advance(player.place, roll)
 
             self._say(player.name +
                       '\'s new location is ' +
@@ -73,17 +73,7 @@ class Game:
 
     @property
     def _current_category(self):
-        place = self.current_player.place
-        if place == 0: return 'Pop'
-        if place == 4: return 'Pop'
-        if place == 8: return 'Pop'
-        if place == 1: return 'Science'
-        if place == 5: return 'Science'
-        if place == 9: return 'Science'
-        if place == 2: return 'Sports'
-        if place == 6: return 'Sports'
-        if place == 10: return 'Sports'
-        return 'Rock'
+        return self.board.category_at(self.current_player.place)
 
     def was_correctly_answered(self):
         player = self.current_player
@@ -130,7 +120,7 @@ class Game:
         return True
 
     def _did_player_win(self):
-        return not (self.current_player.purse == 6)
+        return not (self.current_player.purse == self.COINS_TO_WIN)
 
 
 if __name__ == '__main__':
