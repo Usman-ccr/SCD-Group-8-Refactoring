@@ -54,15 +54,9 @@ class Game:
     def _move_and_ask_question(self, player, roll):
         player.place = self.board.advance(player.place, roll)
         self._say(player.name + "'s new location is " + str(player.place))
-        self._say("The category is %s" % self._current_category)
-        self._ask_question()
-
-    def _ask_question(self):
-        self._say(self.deck.next_question(self._current_category))
-
-    @property
-    def _current_category(self):
-        return self.board.category_at(self.current_player.place)
+        category = self.board.category_at(player.place)
+        self._say("The category is %s" % category)
+        self._say(self.deck.next_question(category))
 
     def _end_turn(self):
         self._current_index = (self._current_index + 1) % len(self.players)
