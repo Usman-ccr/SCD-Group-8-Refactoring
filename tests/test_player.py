@@ -29,5 +29,21 @@ class GamePlayersTest(unittest.TestCase):
         self.assertTrue(game.is_playable())
 
 
+
+class PlayerBehaviourTest(unittest.TestCase):
+    def test_player_wins_with_six_coins(self):
+        player = Player("Chat")
+        for _ in range(5):
+            player.add_coin()
+        self.assertFalse(player.has_won())
+        player.add_coin()
+        self.assertTrue(player.has_won())
+
+    def test_go_to_penalty_box(self):
+        player = Player("Chat")
+        player.go_to_penalty_box()
+        self.assertTrue(player.in_penalty_box)
+
+
 if __name__ == "__main__":
     unittest.main()
