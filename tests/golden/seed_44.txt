@@ -1,0 +1,81 @@
+Chat was added
+They are player number 1
+Pet was added
+They are player number 2
+Chat is the current player
+They have rolled a 4
+Chat's new location is 4
+The category is Pop
+Pop Question 0
+Answer was corrent!!!!
+Chat now has 1 Gold Coins.
+Pet is the current player
+They have rolled a 5
+Pet's new location is 5
+The category is Science
+Science Question 0
+Answer was corrent!!!!
+Pet now has 1 Gold Coins.
+Chat is the current player
+They have rolled a 2
+Chat's new location is 6
+The category is Sports
+Sports Question 0
+Answer was corrent!!!!
+Chat now has 2 Gold Coins.
+Pet is the current player
+They have rolled a 2
+Pet's new location is 7
+The category is Rock
+Rock Question 0
+Answer was corrent!!!!
+Pet now has 2 Gold Coins.
+Chat is the current player
+They have rolled a 1
+Chat's new location is 7
+The category is Rock
+Rock Question 1
+Answer was corrent!!!!
+Chat now has 3 Gold Coins.
+Pet is the current player
+They have rolled a 1
+Pet's new location is 8
+The category is Pop
+Pop Question 1
+Answer was corrent!!!!
+Pet now has 3 Gold Coins.
+Chat is the current player
+They have rolled a 1
+Chat's new location is 8
+The category is Pop
+Pop Question 2
+Answer was corrent!!!!
+Chat now has 4 Gold Coins.
+Pet is the current player
+They have rolled a 5
+Pet's new location is 1
+The category is Science
+Science Question 1
+Answer was corrent!!!!
+Pet now has 4 Gold Coins.
+Chat is the current player
+They have rolled a 4
+Chat's new location is 0
+The category is Pop
+Pop Question 3
+Answer was corrent!!!!
+Chat now has 5 Gold Coins.
+Pet is the current player
+They have rolled a 3
+Pet's new location is 4
+The category is Pop
+Pop Question 4
+Answer was corrent!!!!
+Pet now has 5 Gold Coins.
+Chat is the current player
+They have rolled a 1
+Chat's new location is 1
+The category is Science
+Science Question 2
+Answer was corrent!!!!
+Chat now has 6 Gold Coins.
