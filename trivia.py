@@ -8,8 +8,6 @@ from question_deck import QuestionDeck
 
 
 class Game:
-    COINS_TO_WIN = 6
-
     def __init__(self, output=print):
         self._output = output
         self.players = []
@@ -45,82 +43,48 @@ class Game:
         self._say("They have rolled a %s" % roll)
 
         if player.in_penalty_box:
-            if roll % 2 != 0:
-                self.is_getting_out_of_penalty_box = True
-
-                self._say("%s is getting out of the penalty box" % player.name)
-                player.place = self.board.advance(player.place, roll)
-
-                self._say(player.name +
-                          '\'s new location is ' +
-                          str(player.place))
-                self._say("The category is %s" % self._current_category)
-                self._ask_question()
-            else:
+            self.is_getting_out_of_penalty_box = roll % 2 != 0
+            if not self.is_getting_out_of_penalty_box:
                 self._say("%s is not getting out of the penalty box" % player.name)
-                self.is_getting_out_of_penalty_box = False
-        else:
-            player.place = self.board.advance(player.place, roll)
+                return
+            self._say("%s is getting out of the penalty box" % player.name)
 
-            self._say(player.name +
-                      '\'s new location is ' +
-                      str(player.place))
-            self._say("The category is %s" % self._current_category)
-            self._ask_question()
+        self._move_and_ask_question(player, roll)
 
-    def _ask_question(self):
-        self._say(self.deck.next_question(self._current_category))
+    def _move_and_ask_question(self, player, roll):
+        player.place = self.board.advance(player.place, roll)
+        self._say(player.name + "'s new location is " + str(player.place))
+        category = self.board.category_at(player.place)
+        self._say("The category is %s" % category)
+        self._say(self.deck.next_question(category))
 
-    @property
-    def _current_category(self):
-        return self.board.category_at(self.current_player.place)
+    def _end_turn(self):
+        self._current_index = (self._current_index + 1) % len(self.players)
 
     def was_correctly_answered(self):
         player = self.current_player
-        if player.in_penalty_box:
-            if self.is_getting_out_of_penalty_box:
-                self._say('Answer was correct!!!!')
-                player.purse += 1
-                self._say(player.name +
-                          ' now has ' +
-                          str(player.purse) +
-                          ' Gold Coins.')
+        if player.in_penalty_box and not self.is_getting_out_of_penalty_box:
+            self._end_turn()
+            return True
 
-                winner = self._did_player_win()
-                self._current_index += 1
-                if self._current_index == len(self.players): self._current_index = 0
+        # The misspelling "corrent" is observable legacy output and is kept on purpose.
+        self._say('Answer was correct!!!!' if player.in_penalty_box else "Answer was corrent!!!!")
+        game_continues = self._award_coin(player)
+        self._end_turn()
+        return game_continues
 
-                return winner
-            else:
-                self._current_index += 1
-                if self._current_index == len(self.players): self._current_index = 0
-                return True
-        else:
-            self._say("Answer was corrent!!!!")
-            player.purse += 1
-            self._say(player.name +
-                      ' now has ' +
-                      str(player.purse) +
-                      ' Gold Coins.')
-
-            winner = self._did_player_win()
-            self._current_index += 1
-            if self._current_index == len(self.players): self._current_index = 0
-
-            return winner
+    def _award_coin(self, player):
+        player.add_coin()
+        self._say(player.name + ' now has ' + str(player.purse) + ' Gold Coins.')
+        return not player.has_won()
 
     def wrong_answer(self):
         player = self.current_player
         self._say('Question was incorrectly answered')
         self._say(player.name + " was sent to the penalty box")
-        player.in_penalty_box = True
-
-        self._current_index += 1
-        if self._current_index == len(self.players): self._current_index = 0
+        player.go_to_penalty_box()
+        self._end_turn()
         return True
-
-    def _did_player_win(self):
-        return not (self.current_player.purse == self.COINS_TO_WIN)
 
 
 if __name__ == '__main__':
